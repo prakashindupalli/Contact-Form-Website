@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Form</title>
+
+<!-- EmailJS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-top:10px;
+font-weight:bold;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+textarea{
+height:100px;
+resize:none;
+}
+
+button{
+width:100%;
+margin-top:15px;
+padding:12px;
+border:none;
+background:#667eea;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#5563d6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Contact Form</h2>
+
+<form onsubmit="return sendMail(event)">
+
+<label>Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter your email">
+
+<label>Message</label>
+<textarea id="message" placeholder="Enter your message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+<script>
+
+// 🔥 EmailJS Init
+(function(){
+emailjs.init("wlpv5y7wTrJq14cSs"); // 🔁 Replace
+})();
+
+function sendMail(e){
+
+e.preventDefault();
+
+// Values
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let message = document.getElementById("message").value;
+
+// Validation
+if(name == ""){
+alert("Please enter your name");
+return false;
+}
+
+if(email == ""){
+alert("Please enter your email");
+return false;
+}
+
+if(message == ""){
+alert("Please enter your message");
+return false;
+}
+
+// EmailJS send
+emailjs.send("service_u5vt3z5","template_qfzrrdj",{
+from_name: name,
+from_email: email,
+message: message
+})
+.then(function(response){
+alert("Message sent successfully!");
+})
+.catch(function(error){
+alert("Failed to send message");
+});
+
+}
+
+</script>
+
+</body>
+</html>
